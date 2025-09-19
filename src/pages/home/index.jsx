@@ -1,9 +1,9 @@
-import { Suspense, useState } from "react";
+import { Suspense, useState, use } from "react";
 import s from "./home.module.css";
 import { Await, Link, useAsyncValue, useLoaderData } from "react-router-dom";
 
-export const UserList = () => {
-    const { users } = useAsyncValue();
+export const UserList = ({p}) => {
+    let { users } = use(p); 
 
     return (
         <section className={s.page}>
@@ -35,12 +35,7 @@ export const Home = () => {
 
   return (
     <Suspense fallback={<h1>Загрузка...</h1>}>
-      <Await
-        resolve={data.data}
-        errorElement={<p>Не удалось загрузить список пользователей.</p>}
-      >
-        <UserList /> 
-      </Await>
+      <UserList p = {data.data} />
     </Suspense>
   );
 };
