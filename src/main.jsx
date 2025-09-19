@@ -11,7 +11,6 @@ const router = createBrowserRouter([
     index: true,
     element: <Home />,
     loader: async () => ({ data: loadUsers() }),
-    errorElement: <p>Не удалось загрузить список пользователей.</p>
   },
   {
     path: "/user/add",
